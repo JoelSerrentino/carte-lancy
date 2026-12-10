@@ -1,3 +1,376 @@
-<header class="header-logo">
-  <img src="logo_vdl.png" alt="Ville de Lancy" style="width: 145px; height: auto;" />
-</header>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joël SERRENTINO — Ville de Lancy</title>
+  <style>
+    :root {
+      --bleu-15: #004d70;
+      --bleu-15a: #002c42;
+      --anthracite-3: #262626;
+      --gris-1: #a6a6a6;
+      --blanc: #ffffff;
+      --fond-page: #f2f4f6;
+      --font-sans: "Frutiger 55 Roman", "Frutiger", "Aptos", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 24px 16px;
+      background-color: var(--fond-page);
+      font-family: var(--font-sans);
+      color: var(--anthracite-3);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Carte de visite format standard 85 x 55 mm (ratio 1.545:1) */
+    .business-card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 85 / 55;
+      background-color: var(--blanc);
+      display: flex;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 44, 66, 0.12);
+    }
+
+    /* Bande verticale gauche (Bleu N°15 + filet Bleu N°15a) */
+    .left-stripe {
+      display: flex;
+      flex-shrink: 0;
+      width: 6.6%;
+      height: 100%;
+    }
+    .stripe-primary {
+      width: 74%;
+      height: 100%;
+      background-color: var(--bleu-15);
+    }
+    .stripe-secondary {
+      width: 26%;
+      height: 100%;
+      background-color: var(--bleu-15a);
+    }
+
+    /* Zone principale de contenu */
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 5.5% 5.8% 5% 5.5%;
+    }
+
+    /* Logotype officiel Ville de Lancy aligné à droite */
+    .header-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-bottom: 1.5%;
+    }
+    .logo-title {
+      font-size: clamp(14px, 2.5vw, 20px);
+      font-weight: 700;
+      color: #000000;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .logo-squares {
+      display: flex;
+      gap: clamp(8px, 1.8vw, 15px);
+    }
+    .logo-squares svg {
+      width: clamp(20px, 3.6vw, 29px);
+      height: clamp(20px, 3.6vw, 29px);
+      display: block;
+    }
+
+    /* Bloc identité */
+    .identity {
+      margin-top: -2%;
+    }
+    .identity h1 {
+      font-size: clamp(20px, 4vw, 31px);
+      font-weight: 800;
+      color: var(--bleu-15);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .identity .role {
+      font-size: clamp(13px, 2.3vw, 18px);
+      font-weight: 700;
+      color: var(--bleu-15);
+      margin-top: 4px;
+    }
+    .identity .service {
+      font-size: clamp(11.5px, 2vw, 15.5px);
+      font-weight: 400;
+      color: var(--anthracite-3);
+      margin-top: 3px;
+    }
+    .divider {
+      width: 36px;
+      height: 1.5px;
+      background-color: var(--gris-1);
+      margin: 12px 0;
+    }
+
+    /* Grille inférieure : coordonnées à gauche, QR code à droite */
+    .bottom-grid {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 1.2vw, 10px);
+      font-size: clamp(10.5px, 1.85vw, 14.5px);
+      line-height: 1.35;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .contact-item svg {
+      width: clamp(13px, 2vw, 16px);
+      height: clamp(13px, 2vw, 16px);
+      flex-shrink: 0;
+      margin-top: 2px;
+      stroke: var(--anthracite-3);
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .contact-item a {
+      color: var(--anthracite-3);
+      text-decoration: none;
+    }
+    .contact-item a:hover {
+      color: var(--bleu-15);
+      text-decoration: underline;
+    }
+
+    .website {
+      margin-top: 10px;
+      font-size: clamp(11px, 1.9vw, 15px);
+      font-weight: 700;
+      color: var(--bleu-15);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* Cadre QR code contact vérifié */
+    .qr-wrapper {
+      flex-shrink: 0;
+      width: clamp(96px, 21vw, 154px);
+      height: clamp(96px, 21vw, 154px);
+      padding: 6px;
+      border: 1px solid var(--gris-1);
+      background-color: var(--blanc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-wrapper img {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    /* Barre d'action interactive pour le partage NFC / lien web */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--bleu-15);
+      background-color: var(--bleu-15);
+      color: var(--blanc);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+    .btn:hover {
+      background-color: var(--bleu-15a);
+    }
+    .btn-outline {
+      background-color: var(--blanc);
+      color: var(--bleu-15);
+    }
+    .btn-outline:hover {
+      background-color: #eaf2f6;
+    }
+
+    /* Impression directe au format exact 85 x 55 mm */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+        min-height: auto;
+      }
+      .actions {
+        display: none;
+      }
+      .business-card {
+        width: 85mm;
+        height: 55mm;
+        max-width: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="business-card" aria-label="Carte de visite de Joël SERRENTINO - Ville de Lancy">
+    <div class="left-stripe" aria-hidden="true">
+      <div class="stripe-primary"></div>
+      <div class="stripe-secondary"></div>
+    </div>
+
+    <div class="card-body">
+      <!-- Logotype officiel Ville de Lancy (Roger Pfund) -->
+      <header class="header-logo">
+        <div class="logo-title">Ville de Lancy</div>
+        <div class="logo-squares" aria-hidden="true">
+          <!-- Carré 1 : diagonale -->
+          <svg viewBox="0 0 32 32">
+            <rect x="1" y="1" width="30" height="30" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+            <polygon points="0,0 0,32 32,32" fill="#000000"/>
+          </svg>
+          <!-- Carré 2 : créneaux -->
+          <svg viewBox="0 0 32 32">
+            <rect width="32" height="32" fill="#000000"/>
+            <rect x="7" y="7" width="18" height="18" fill="#ffffff"/>
+            <rect x="8" y="0" width="4" height="5" fill="#ffffff"/>
+            <rect x="20" y="0" width="4" height="5" fill="#ffffff"/>
+            <rect x="8" y="27" width="4" height="5" fill="#ffffff"/>
+            <rect x="20" y="27" width="4" height="5" fill="#ffffff"/>
+            <rect x="0" y="14" width="5" height="4" fill="#ffffff"/>
+            <rect x="27" y="14" width="5" height="4" fill="#ffffff"/>
+          </svg>
+          <!-- Carré 3 : étoiles -->
+          <svg viewBox="0 0 32 32">
+            <rect width="32" height="32" fill="#000000"/>
+            <polygon points="8,3 9.5,7 13.5,7 10.2,9.4 11.4,13.2 8,10.9 4.6,13.2 5.8,9.4 2.5,7 6.5,7" fill="#ffffff"/>
+            <polygon points="24,3 25.5,7 29.5,7 26.2,9.4 27.4,13.2 24,10.9 20.6,13.2 21.8,9.4 18.5,7 22.5,7" fill="#ffffff"/>
+            <polygon points="16,12 17.5,16 21.5,16 18.2,18.4 19.4,22.2 16,19.9 12.6,22.2 13.8,18.4 10.5,16 14.5,16" fill="#ffffff"/>
+            <polygon points="8,20 9.5,24 13.5,24 10.2,26.4 11.4,30.2 8,27.9 4.6,30.2 5.8,26.4 2.5,24 6.5,24" fill="#ffffff"/>
+            <polygon points="24,20 25.5,24 29.5,24 26.2,26.4 27.4,30.2 24,27.9 20.6,30.2 21.8,26.4 18.5,24 22.5,24" fill="#ffffff"/>
+          </svg>
+          <!-- Carré 4 : clés croisées -->
+          <svg viewBox="0 0 32 32">
+            <rect width="32" height="32" fill="#000000"/>
+            <line x1="4" y1="4" x2="28" y2="28" stroke="#ffffff" stroke-width="3.5"/>
+            <line x1="28" y1="4" x2="4" y2="28" stroke="#ffffff" stroke-width="3.5"/>
+            <circle cx="8" cy="24" r="4" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+            <circle cx="24" cy="24" r="4" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+          </svg>
+        </div>
+      </header>
+
+      <!-- Identité & fonction -->
+      <section class="identity">
+        <h1>Joël SERRENTINO</h1>
+        <p class="role">Spécialiste support IT</p>
+        <p class="service">Service financier et de l’informatique</p>
+        <div class="divider"></div>
+      </section>
+
+      <!-- Coordonnées & QR code -->
+      <section class="bottom-grid">
+        <div>
+          <div class="contact-list">
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+              <span>Avenue Eugène-Lance 38bis<br>1212 Grand-Lancy</span>
+            </div>
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>
+                Bureau : <a href="tel:+41227061884">022 706 18 84</a><br>
+                Mobile : <a href="tel:+41795370391">079 537 03 91</a>
+              </span>
+            </div>
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+              <a href="mailto:j.serrentino@lancy.ch">j.serrentino@lancy.ch</a>
+            </div>
+            <div class="contact-item">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>Jours de travail : mardi, mercredi et jeudi</span>
+            </div>
+          </div>
+          <a class="website" href="https://www.lancy.ch" target="_blank" rel="noopener">www.lancy.ch</a>
+        </div>
+
+        <div class="qr-wrapper" title="Scanner pour ajouter Joël SERRENTINO aux contacts">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAnwAAAJ8CAIAAADrj+sBAAAOq0lEQVR4nO3cW44jNxQFQcvQ/rcsr2B6CJidumRFLECql5Son/P6fD7/AAC/799vHwAAPIXoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAi728fwG95vV7fPoSv+Xw+Wz5n5RqufNeue7Hru279nBW7no1ddl2fXd+14sT7fqJpz+ou3nQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiFy7vbzixG3PXVus0z7n1j3bXc/YtPN68mbyru/a5cn/YyfypgsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJA5NHbyytO3Ond9V3TdmhPPOZdyq3saed+4u70ivI63/o/diJvugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBEbC8/1K4N3pXPKb9rxa5t2PK8pu0Pr5h2XtOuD8/kTRcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiO3lh5q2CXziTu+Jx7PLtPu+YtpWNs/kTRcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiO3lv7h1Q3XXJvCKaTu95XZu+fzsuqcnbjiXTvxPOPGYb+VNFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYDIo7eXp226TnPijvG0feYTP2fFied14ues8D92Fm+6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEReu/Y/4U+m7dCeuJ077ZhLt54Xz+RNFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYDItdvLK3ut0+za1y3deswrdp1X+Rss78W0vehbz/3Wz7mVN10AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIu9vH8BvmbY1usu08yr3h8vrPG1Xedc9nXadV0x7xm69hk/eQy550wWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgcu328i63bvBOO6/yu6ZdwxXlbvCJ13nXMd+6P3zrf8KJvOkCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEHnZyfxZuUc6bRP41v3hXU68pyvK/4RyV3lFeTzTvmvFtK3sE3nTBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASDy/vYB/JZd+5+7tkZ3bZ+WW77TNlQdzxzTtnxLJx7Prc/hibzpAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABB5PXmTc9qG6ooTt2p3HfO0XeUV0+7XtN97ed/L3fJbj7n8XdzKmy4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdvLGzx5E3ja8zNtd3rFtJ3eXabdi2nnfuJvZ9oxn8ibLgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwCRa7eXp+0qn3g85T5zufs67btW7LqGu75rmhOfw2mefO4lb7oAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4ARN7fPoCn2LX7umsftdzy3WXa8ayYthe96xqeeC9WnLgtfOu9uJU3XQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAitpc3KLdPy33dE3eDpx3zNNOu84ppe9EnXsMV5W9nxbTrs4s3XQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAir1v3LVdM20xeceKm64ryXuxy4v7winLf+0S3/pZP3Eg/kTddAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACLvbx/AdNM2Qsvt02kbqidu3u76rmn3a9r1mfas7tqmnnZe/H/edAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIXLu9PG2zdNcWa2na5u20a1juBq848Xm2G/yzab/BFe7pz7zpAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABB5PXknc9pm6YnHs+LEZ2zarvKKaTu9056f8p6eeMwrpl2fE3nTBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASDy/vYB/JZb9z9v3Y9dceLG7LTvKk3bH37yd63Y9V0n/q+WvOkCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEHndupNZ7uLuMm1Xudz7nbbzvGLas7Hi1k3pE5+f0q3/8yfypgsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJA5P3tA7jBtK3aabvKu+w6913K4zlxW3jaM1ber2nfVX5O+T92Im+6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAERsL29QboTeuqu8YtqucmnXVu2Ju7grx1Nukk/bBL71vG7lTRcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAyOvWvc1p27krpm2oTvuuFeU29bT7Vbr12Sid+GyceMzTeNMFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBIPL+9gFMV+7rnrhnW5q2q1x+zrTzKpXHPO13ceJO+JOf1RXedAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIvG7dtyx3jFecuGt66xZ0eczTfl/T7umt37XLrddn2u+i5E0XACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgMj72wfwTeWO8S7T9plLT97K3mXaMe+6ztPO68Sd5xXTjudE3nQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiDx6e/nEHeMTd3FXnLirvMuu5/DWe/Hkcy//o6b9193Kmy4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAkUdvL6+Yts887XjKLehbN12nbfCWW9DTNq6nKX9fK6bthJ/Imy4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAkUdvL0/bql1Rfk65BT1t53lFuTF74jU88fdV3q9bPXlXeYU3XQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAi124vT9v/3HU85TZsuS1cmraVPe0aTtsxLr+rvF/l9Zm2BX3i72IXb7oAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4ARK7dXp62NVqatuk6bau2fDam7cee+Gyc+Iztcuu5T7vOJW+6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAESu3V5eceL+567d4F2btyeatj+8YtpG8YryGSvP/cnb3btMe1ZL3nQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiDx6e3nFrTurJ26f7jrmEz/nyfdr13ftUt7TUrkT/mTedAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCI2F7mj8pt4RXld00791J5zLuu87QN52n7w9N+g9OuT8mbLgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR28v80bSd1RP3kMuN2Wk7xitWjrl8xp687z3tvt+6z+xNFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI7eW/uHX/c0W5Mbui3IIu95mnfVd5nXd917Qt32l70StOPOYTedMFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBIPK6dQOz3LOdptwWPnEPedpW7YnnVZp2v0onHjM/86YLABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQOTa7WUAmMabLgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEBFdAIiILgBERBcAIqILABHRBYCI6AJARHQBICK6ABARXQCIiC4AREQXACKiCwAR0QWAiOgCQER0ASAiugAQEV0AiIguAEREFwAiogsAEdEFgIjoAkBEdAEgIroAEPkPYfD6HH42WZIAAAAASUVORK5CYII=" alt="QR code contact Joël SERRENTINO" />
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Boutons d'action pour partage numérique (masqués à l'impression) -->
+  <div class="actions">
+    <button type="button" class="btn" onclick="downloadVCard()">Enregistrer le contact (.vcf)</button>
+    <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer (85 × 55 mm)</button>
+  </div>
+
+  <script>
+    function downloadVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:SERRENTINO;Joël;;;",
+        "FN:Joël SERRENTINO",
+        "ORG:Ville de Lancy;Service financier et de l'informatique",
+        "TITLE:Spécialiste support IT",
+        "TEL;TYPE=WORK,VOICE:+41227061884",
+        "TEL;TYPE=CELL,VOICE:+41795370391",
+        "EMAIL;TYPE=INTERNET,WORK:j.serrentino@lancy.ch",
+        "ADR;TYPE=WORK:;;Avenue Eugène-Lance 38bis;Grand-Lancy;GE;1212;Suisse",
+        "URL:https://www.lancy.ch",
+        "NOTE:Jours de travail : mardi, mercredi et jeudi",
+        "END:VCARD"
+      ].join("\r\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Joel_Serrentino_Lancy.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
