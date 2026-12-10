@@ -209,31 +209,7 @@
     .btn:hover {
       background-color: var(--bleu-15a);
     }
-    .btn-outline {
-      background-color: var(--blanc);
-      color: var(--bleu-15);
-    }
-    .btn-outline:hover {
-      background-color: #eaf2f6;
-    }
 
-    /* Impression directe au format exact 85 x 55 mm */
-    @media print {
-      body {
-        background: none;
-        padding: 0;
-        min-height: auto;
-      }
-      .actions {
-        display: none;
-      }
-      .business-card {
-        width: 85mm;
-        height: 55mm;
-        max-width: none;
-        box-shadow: none;
-      }
-    }
   </style>
 </head>
 <body>
@@ -295,7 +271,6 @@
   <!-- Boutons d'action pour partage numérique (masqués à l'impression) -->
   <div class="actions">
     <button type="button" class="btn" onclick="downloadVCard()">Enregistrer le contact (.vcf)</button>
-    <button type="button" class="btn btn-outline" onclick="window.print()">Imprimer (85 × 55 mm)</button>
   </div>
 
   <script>
